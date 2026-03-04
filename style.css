@@ -1,0 +1,459 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+body { background: #ffebee; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+
+.phone-case {
+    width: 320px; height: 600px; background: #fff; border: 8px solid #333;
+    border-radius: 40px; position: relative; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+.screen { width: 100%; height: 100%; background: #fce4ec; position: relative; }
+.page { position: absolute; width: 100%; height: 100%; display: none; flex-direction: column; align-items: center; }
+.page.active { display: flex; }
+/* Container của bức thư */
+#tab-letter .content-box {
+    background: #ffffff;
+    width: 90%;
+    min-height: 280px; /* Tăng nhẹ để thư dài hơn */
+    border-radius: 25px;
+    padding: 25px;
+    margin: 20px auto; /* Căn giữa box vào màn hình */
+    position: relative;
+    border: 2px dashed #f8bbd0;
+    box-shadow: 0 10px 25px rgba(216, 27, 96, 0.1);
+    
+    line-height: 1.6; /* Giảm nhẹ xuống 1.6 cho đỡ bị thưa */
+    text-align: left; /* ĐỔI TỪ JUSTIFY SANG LEFT để dòng chữ tự nhiên */
+    word-wrap: break-word; /* Đảm bảo chữ không bị tràn ra ngoài box */
+}
+
+#typing-text {
+    color: #5d4037;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: pre-wrap; /* Giữ nguyên xuống dòng từ JS */
+    display: block;
+}
+
+/* Hiệu ứng trang trí thêm cho bức thư (giả lập dòng kẻ) */
+#tab-letter .content-box::before {
+    content: "❤";
+    position: absolute;
+    bottom: 15px;
+    right: 20px;
+    color: #f06292;
+    font-size: 20px;
+    opacity: 0.6;
+}
+/* Keypad & Lockscreen */
+#lock-screen { 
+    justify-content: flex-start; /* Chuyển về bắt đầu từ trên để dễ kiểm soát padding */
+    padding: 60px 20px 20px 20px; /* Tăng padding-top để đẩy header xuống dưới status bar */
+}
+.lock-header {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 40px; /* Khoảng cách từ cụm tiêu đề xuống bàn phím */
+}
+.lock-header p {
+    color: #d81b60;
+    font-size: 16px;
+    margin-bottom: 20px; /* Khoảng cách từ chữ xuống các dấu dots */
+    font-weight: 500;
+}
+.status-bar { position: absolute; top: 15px; font-weight: bold; color: #d81b60; font-size: 14px; }
+.dots { display: flex; justify-content: center; gap: 10px; margin-bottom: 30x; }
+.dots span { width: 12px; height: 12px; border: 2px solid #d81b60; border-radius: 50%; }
+.dots span.filled { background: #d81b60; }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+.keypad button { width: 60px; height: 60px; border-radius: 50%; border: none; background: rgba(255,255,255,0.8); font-size: 20px; cursor: pointer; color: #d81b60; }
+
+/* App Grid */
+.app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 40px; margin-top: 80px; }
+.app-item { background: white; padding: 20px; border-radius: 20px; text-align: center; cursor: pointer; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+/* MUSIC BANNER (ẢNH CHẠY NGANG) */
+.music-banner { width: 100%; overflow: hidden; background: #000; border-radius: 15px; margin-bottom: 15px; }
+.banner-track { display: flex; gap: 10px; padding: 10px; animation: scrollMusic 10s linear infinite; width: max-content; }
+.banner-track img { width: 120px; height: 120px; object-fit: cover; border-radius: 10px; cursor: zoom-in; }
+@keyframes scrollMusic {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* MUSIC PLAYER */
+.music-player-v2 { background: #191414; border-radius: 20px; padding: 15px; width: 95%; color: white; }
+.current-info { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.mini-disk { width: 45px; height: 45px; border-radius: 50%; border: 2px solid #1DB954; }
+.rotate { animation: spin 5s infinite linear; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.controls-v2 { text-align: center; font-size: 30px; cursor: pointer; margin-bottom: 10px; }
+
+/* PLAYLIST */
+.playlist-container { max-height: 160px; overflow-y: auto; }
+.song-item { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px; cursor: pointer; margin-bottom: 5px; transition: 0.2s; }
+.song-item.active { background: #1DB954; color: black; }
+.song-item img { width: 40px; height: 40px; border-radius: 5px; object-fit: cover; }
+.song-item .song-details p { margin: 0; font-size: 13px; }
+
+/* ZOOM OVERLAY */
+.zoom-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); display: none; justify-content: center; align-items: center; z-index: 1000; }
+.zoom-overlay.active { display: flex; }
+.zoom-overlay img { max-width: 90%; max-height: 80%; border-radius: 10px; transform: scale(0.8); transition: 0.3s; }
+.zoom-overlay.active img { transform: scale(1); }
+
+/* GALLERY & GIFT */
+.sub-page { background: white; padding: 20px; padding-top: 70px; }
+.back-btn { position: absolute; top: 25px; left: 20px; padding: 5px 15px; border-radius: 10px; border: none; background: #fce4ec; color: #d81b60; cursor: pointer; z-index: 100; }
+.slider-wrapper { display: flex; overflow-x: auto; gap: 15px; scrollbar-width: none; }
+.slider-wrapper img { flex: 0 0 240px; height: 320px; object-fit: cover; border-radius: 15px; }
+.flower { position: relative; height: 150px; display: flex; justify-content: center; }
+.petal { position: absolute; background: #ff4081; width: 40px; height: 70px; border-radius: 50% 50% 0 0; transform-origin: bottom center; animation: bloom 2s forwards; }
+@keyframes bloom { from { transform: scale(0); } to { transform: scale(1); } }
+/* Khung bao quanh cả Slider và 2 nút */
+.gallery-navigation {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Thanh trượt ảnh */
+.slider-wrapper {
+    display: flex;
+    overflow-x: auto;
+    gap: 15px;
+    scrollbar-width: none; /* Ẩn scrollbar Firefox */
+    scroll-behavior: smooth; /* Cuộn mượt */
+    width: 260px; /* Độ rộng vùng hiển thị ảnh */
+}
+
+.slider-wrapper::-webkit-scrollbar {
+    display: none; /* Ẩn scrollbar Chrome */
+}
+
+/* Nút điều hướng */
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.8);
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    cursor: pointer;
+    z-index: 10; /* Đảm bảo nút nằm trên ảnh */
+    color: #d81b60;
+    font-weight: bold;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-btn.prev { left: -5px; } /* Nút bên trái */
+.nav-btn.next { right: -5px; } /* Nút bên phải */
+/* HIỆU ỨNG TIM BAY BACKGROUND */
+#bg-heart-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.floating-heart {
+    position: absolute;
+    top: -20px; /* xuất phát từ trên */
+    color: #ff80ab;
+    opacity: 0.8;
+    animation: fallDown 6s linear forwards;
+}
+
+@keyframes fallDown {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% { opacity: 0.9; }
+
+    25% { transform: translateY(25vh) translateX(-10px) rotate(90deg); }
+    50% { transform: translateY(50vh) translateX(10px) rotate(180deg); }
+    75% { transform: translateY(75vh) translateX(-10px) rotate(270deg); }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+/* --- TỐI ƯU TAB GIFT (PUZZLE) --- */
+#tab-gift {
+    background: linear-gradient(to bottom, #fff5f8, #ffffff);
+    padding: 0; /* Xóa padding mặc định để tự quản lý */
+}
+
+.puzzle-container-inside {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Đẩy các phần tử cách đều nhau */
+    align-items: center;
+    padding: 60px 20px 30px 20px; /* Top 60px để không dính nút Back */
+}
+
+.puzzle-title {
+    font-size: 1.4rem;
+    color: #d81b60;
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+}
+
+.puzzle-stats {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.stat-item-min p {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#progress-text {
+    font-size: 20px;
+    font-weight: bold;
+    color: #d81b60;
+}
+
+.progress-bar-min {
+    width: 100%;
+    height: 8px;
+    background: #fce4ec;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.progress-fill-min {
+    height: 100%;
+    background: linear-gradient(90deg, #f06292, #d81b60);
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+/* Khu vực chơi game */
+.game-area-inside {
+    flex: 1; /* Chiếm không gian còn trống ở giữa */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+}
+
+.board-min {
+    width: 200px; /* Fix cứng kích thước để dễ tính toán */
+    height: 200px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 2px;
+    background: #f8bbd0;
+    padding: 5px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(216, 27, 96, 0.2);
+}
+
+.slot {
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px dashed rgba(255, 255, 255, 0.8);
+    border-radius: 4px;
+}
+
+.pieces-min {
+    width: 100%;
+    height: 140px;          /* Tăng thêm một chút để dễ nhìn mảnh */
+    overflow-y: auto;       /* Quan trọng: Cho phép lướt lên xuống */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    padding: 15px 10px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 15px;
+    border: 1px solid #f8bbd0;
+    
+    /* Làm mượt việc cuộn trên điện thoại */
+    -webkit-overflow-scrolling: touch; 
+}
+.pieces-min::-webkit-scrollbar-thumb {
+    background-color: #f8bbd0;
+    border-radius: 10px;
+}
+/* Mảnh ghép */
+.piece {
+    width: 46px; /* (200px - gap)/4 */
+    height: 46px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.piece.selected {
+    outline: 3px solid #1DB954;
+    transform: scale(1.1);
+    z-index: 10;
+    box-shadow: 0 5px 15px rgba(216, 27, 96, 0.4);
+}
+
+/* Nút bấm */
+.buttons-min {
+    width: 100%;
+}
+
+#reset-puzzle {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 25px;
+    background: #d81b60;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(216, 27, 96, 0.3);
+}
+
+/* Modal thành công mới */
+.success-content-min {
+    background: white;
+    width: 80%;
+    padding: 25px;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.success-content-min h2 { color: #d81b60; margin-bottom: 15px; }
+.success-content-min img {
+    width: 100%;
+    border-radius: 15px;
+    margin: 15px 0;
+    border: 3px solid #fce4ec;
+}
+/* Tạo khoảng cách cho dòng chữ khen ngợi */
+.success-content-min p {
+    color: #d81b60;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 25px; /* Tạo khoảng cách với nút "Tiếp tục" bên dưới */
+    margin-top: 5px;    /* Khoảng cách nhẹ với ảnh bên trên */
+}
+/* Tối ưu Modal hiện ảnh gốc */
+.success-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.98); /* Nền trắng gần như tuyệt đối để nổi bật ảnh */
+    display: none; /* Mặc định ẩn */
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.success-overlay.show {
+    display: flex; /* Hiện lên khi có class .show */
+    animation: fadeIn 0.5s ease;
+}
+
+.success-content-min {
+    width: 100%;
+    text-align: center;
+}
+
+.success-content-min img {
+    width: 100%;
+    max-height: 350px; /* Giới hạn chiều cao để không lấn át nút bấm */
+    object-fit: cover;
+    border-radius: 20px;
+    border: 5px solid #f8bbd0;
+    box-shadow: 0 10px 30px rgba(216, 27, 96, 0.3);
+    margin: 20px 0;
+}
+
+.continue-btn {
+    background: #d81b60;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(216, 27, 96, 0.2);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+/* --- LOGO GẤU DÂU --- */
+/* Màu chủ đạo Gấu Dâu */
+:root {
+    --lotso-pink: #d81b60;
+    --lotso-light: #fce4ec;
+}
+
+/* Container vòng tròn */
+.bear-icon-wrapper {
+    width: 90px;
+    height: 90px;
+    background: white; /* Tạo nền trắng để ảnh nổi bật hơn */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid #d81b60; /* Màu hồng Lotso */
+    margin: 0 auto 15px;
+    box-shadow: 0 4px 15px rgba(216, 27, 96, 0.3);
+    overflow: hidden; /* Cắt ảnh thừa để luôn giữ khung tròn */
+}
+
+/* Định dạng ảnh bên trong */
+.lotso-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Giữ tỉ lệ ảnh không bị móp */
+}
+
+/* Hiệu ứng đập nhẹ (Pulse) */
+.pulse {
+    animation: bearPulse 2s ease-in-out infinite;
+}
+
+@keyframes bearPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+:root {
+    --lotso-pink: #d81b60; /* Màu hồng đậm đặc trưng */
+}
+
+.lotso-logo h1 {
+    font-size: 28px;
+    letter-spacing: 4px;
+    color: var(--lotso-pink);
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.lotso-logo h1 span {
+    color: #ff80ab; /* Màu hồng nhạt cho chữ LOVE */
+    font-weight: 300;
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Món Quà Cho Em Bé</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="bg-heart-container"></div>
+    
+    <div class="phone-case">
+        <div class="screen">
+            <div id="lock-screen" class="page active">
+                <div class="status-bar" id="real-time">00:00</div>
+              <div class="lock-header">
+    <div class="lotso-logo">
+        <div class="bear-icon-wrapper">
+            <img src="./acess/Hello Kitty.jpg" alt="Lotso Bear" class="lotso-img pulse">
+        </div>
+        <h1>LOTSO<span>LOVE</span></h1>
+    </div>
+                    <p>Nhập ngày quan trọng của tụi mình</p>
+                    <div class="dots" id="pass-dots">
+                        <span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+                <div class="keypad">
+                    <button onclick="press(1)">1</button><button onclick="press(2)">2</button><button onclick="press(3)">3</button>
+                    <button onclick="press(4)">4</button><button onclick="press(5)">5</button><button onclick="press(6)">6</button>
+                    <button onclick="press(7)">7</button><button onclick="press(8)">8</button><button onclick="press(9)">9</button>
+                    <button></button><button onclick="press(0)">0</button><button onclick="del()">⌫</button>
+                </div>
+            </div>
+
+            <div id="main-menu" class="page">
+                <div class="app-grid">
+                    <div class="app-item" onclick="openTab('music')">🎵<p>Music</p></div>
+                    <div class="app-item" onclick="openTab('letter')">✉️<p>Letter</p></div>
+                    <div class="app-item" onclick="openTab('gallery')">🖼️<p>Gallery</p></div>
+                    <div class="app-item" onclick="openTab('gift')">🎁<p>Gift</p></div>
+                </div>
+            </div>
+
+            <div id="tab-music" class="page sub-page">
+                <button class="back-btn" onclick="goHome()">❮ Back</button>
+                <div class="music-banner">
+                    <div class="banner-track" id="music-banner-track">
+                        <img src="./image/z7584336005681_ea0333effda8f1764d44f5e0b7dc636d.jpg" onclick="zoomImage(this)">
+                        <img src="./image/z7584336007014_ddac2eb4e8cfae49586961ef3e85736a.jpg" onclick="zoomImage(this)">
+                        <img src="./image/z7584336007801_602033becc7e10f9552a318a49e56122.jpg" onclick="zoomImage(this)">
+                        <img src="./image/z7584336008321_fe4a99d83657758efc7f880459720e89.jpg" onclick="zoomImage(this)">
+                       
+                         <img src="./image/z7584435761397_279fd3ee0b03b2ac9a2d01ac73250e41.jpg" onclick="zoomImage(this)">
+                         <img src="./image/z7584435749871_f3cb9731717a2502a4ebff6b216d3ef6.jpg" onclick="zoomImage(this)">
+                          <img src="./image/z7584435746371_ef088e392026f7936f7c0fecc89497d9.jpg" onclick="zoomImage(this)">
+                           <img src="./image/z7584435740649_f12c132a662ecf9e0416191e1c1ba0c3.jpg" onclick="zoomImage(this)">
+
+
+                    </div>
+                </div>
+                <div class="music-player-v2">
+                    <div class="current-info">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg" id="current-disk" class="mini-disk rotate">
+                        <div>
+                            <h4 id="display-name" style="color: #1DB954;">Chọn một bài hát</h4>
+                            <p id="display-artist" style="font-size: 11px; color: #b3b3b3;">Artist</p>
+                        </div>
+                    </div>
+                    <div class="controls-v2">
+                        <span id="play-pause-v2" onclick="togglePlay()">⏸</span>
+                    </div>
+                    <div class="playlist-container" id="playlist-list"></div>
+                </div>
+            </div>
+
+            <div id="tab-letter" class="page sub-page">
+                <button class="back-btn" onclick="goHome()">❮ Back</button>
+                <div class="content-box"><p id="typing-text"></p></div>
+            </div>
+
+            <div id="tab-gallery" class="page sub-page">
+                <button class="back-btn" onclick="goHome()">❮ Back</button>
+                <div class="gallery-navigation">
+                    <button class="nav-btn prev" onclick="scrollGallery(-1)">❮</button>
+                    <div class="slider-wrapper" id="gallery-slider">
+                        <img src="./acess/z7584304436589_ece68543b3df91ca76dafab76a9310f4.jpg" onclick="zoomImage(this)">
+                        <img src="./acess/z7584304439461_76261b9b60f1aa9079b6a53fd48c55ae.jpg" onclick="zoomImage(this)">
+                        <img src="./acess/z7584304440834_0f7f99db5c3c4f27bcd3197a0321e63d.jpg" onclick="zoomImage(this)">
+                        <img src="./acess/z7584304515624_d0bcb2f8cadad0334773d90a3bec25ac.jpg" onclick="zoomImage(this)">
+                        <img src="./acess/z7584426370756_42ba6aa20f5f6e670f78ddfe79210d5e.jpg" onclick="zoomImage(this)">
+                        <img src="./acess/z7584426378084_ed4368bd1241fd147f9c1d2ddd9cd2b2.jpg" onclick="zoomImage(this)">
+                    </div>
+                    <button class="nav-btn next" onclick="scrollGallery(1)">❯</button>
+                </div>
+            </div>
+
+            <div id="tab-gift" class="page sub-page">
+                <button class="back-btn" onclick="goHome()">❮ Back</button>
+                <div class="puzzle-container-inside">
+                    <h2 class="puzzle-title">Mảnh Ghép Ký Ức</h2>
+                    <div class="puzzle-stats">
+                        <div class="stat-item-min">
+                            <span id="progress-text">0%</span>
+                            <p>Tiến độ</p>
+                        </div>
+                    </div>
+                    <div class="progress-bar-min">
+                        <div class="progress-fill-min" id="progress-fill"></div>
+                    </div>
+                    <div class="game-area-inside">
+                        <div id="puzzle-board" class="board-min"></div>
+                        <div id="pieces-container" class="pieces-min"></div>
+                    </div>
+                    <div class="buttons-min">
+                        <button id="reset-puzzle" onclick="initPuzzleGame()">Xếp Lại</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="success-overlay" id="success-animation">
+                <div class="success-content-min">
+                    <h2>Chúc mừng!</h2>
+                    <img id="success-img-display" src="" alt="Kỷ niệm" onclick="zoomImage(this)"> 
+                    <p>Taaada giỏi quá taaa ❤️</p>
+                    <button class="continue-btn" onclick="closeSuccessModal()">Tiếp tục</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="image-zoom-overlay" class="zoom-overlay" onclick="closeZoom()">
+        <img id="zoomed-img" src="" alt="">
+    </div>
+
+    <audio id="bg-music" loop preload="auto"></audio>
+    <script src="script.js"></script>
+</body>
+</html>
